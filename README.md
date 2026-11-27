@@ -3,7 +3,8 @@
 <!-- at-a-glance -->
 > **An incident-response capability shown working on a real event, not only described.**  
 > **Result:** one real incident analysed end to end (the March 2026 Trivy tag compromise, scoped against this portfolio on 24 Nov 2026), an IR plan with severity matrix and roles, and a tabletop exercise ready to run.  
-> **Reproduce:** read `reports/AAR-2026-11-24-trivy-tag-compromise.md`; every fact in it links to its evidence.
+> **Reproduce:** read `reports/AAR-2026-11-24-trivy-tag-compromise.md`; every fact in it links to its evidence. CI checks every link, required section and the absence of secrets (`tools/check_docs.py`).  
+> ![CI](https://github.com/Fhionnghaile/incident-response/actions/workflows/ci.yml/badge.svg) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Fhionnghaile/incident-response/badge)](https://scorecard.dev/viewer/?uri=github.com/Fhionnghaile/incident-response)
 >
 > **What this is worth:** Shows that when an advisory lands, the response is scoped, evidenced and closed in hours, with the decision and its reasoning written down.
 

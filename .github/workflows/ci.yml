@@ -1,0 +1,14 @@
+name: CI
+# Checks the documents themselves: every internal link resolves, every report and tabletop has its
+# required sections, and nothing that looks like a secret has been pasted in.
+on: { push: { branches: [main] }, pull_request: {}, schedule: [{ cron: "53 6 * * 1" }], workflow_dispatch: {} }
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/check_docs.py

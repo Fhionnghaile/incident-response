@@ -55,6 +55,11 @@ later the same day as part of the Scorecard work.
 3. **Treat scanners as supply chain too.** Security tooling runs with access to the code it scans;
    it deserves the same pinning and review as any dependency.
 
+**Action status (27 Nov 2026):** item 1 done. On 26 Nov every third-party action in all 28
+repositories was pinned to the commit its tag pointed to, resolved live from GitHub rather than typed
+(the scorecard action was later moved to v2.4.4 and re-pinned the same way). Item 3 is covered by the
+same pinning, trivy included.
+
 ## Evidence
 - Advisory: GHSA-69fq-xp46-6x23 / CVE-2026-33634 (linked above).
 - Repository history: first commit of `securebaseline`, 16 Nov 2026.
