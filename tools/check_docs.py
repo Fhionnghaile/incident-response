@@ -34,7 +34,7 @@ def main() -> int:
             path = (doc.parent / target.split("#")[0]).resolve()
             if not path.exists():
                 errors.append(f"{rel}: broken link -> {target}")
-        folder = rel.parts[0] if len(rel.parts) > 1 else ""
+        folder = rel.parts[0] if len(rel.parts) == 2 else ""  # top-level files of reports/ and tabletop/ only (run logs are free-form)
         for heading in REQUIRED.get(folder, []):
             if not re.search("^" + re.escape(heading), text, re.M):
                 errors.append(f"{rel}: missing section '{heading}'")

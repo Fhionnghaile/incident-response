@@ -7,9 +7,14 @@ this portfolio covers, and learn from each one. Aligned to NIST SP 800-61 and CS
 | Severity | Definition | Example | Response target |
 |---|---|---|---|
 | SEV-1 | Confirmed compromise of production or personal data | Student data exposed; production credentials stolen | Contain within 1 hour; updates every hour |
-| SEV-2 | Confirmed compromise, no personal data, or service down | Defaced site; CI token abused | Contain within 4 hours |
-| SEV-3 | Potential exposure, impact unconfirmed | Advisory affecting a dependency in use | Scope within 1 business day |
+| SEV-2 | Confirmed compromise, no personal data, or service down; **or** an advisory involving credential or secret exposure in something we use | Defaced site; CI token abused; a tampered Action that exfiltrates tokens | Contain within 4 hours |
+| SEV-3 | Potential exposure, impact unconfirmed, no credentials involved | Advisory affecting a dependency in use | Scope within 1 business day |
 | SEV-4 | Weakness found, no exposure | Vulnerable dependency not reachable | Fix in the normal cycle |
+
+**Standing rules (added after TT-01, 28 Nov 2026):**
+- Any use of one of our own credentials that we can't explain is **SEV-1** at once (account compromise until proven otherwise).
+- A leaked credential is exposed from the moment it leaked, so the scope window is a minimum, never a maximum.
+- A valid signature or attestation proves where an artifact came from, not that it is clean.
 
 ## Roles
 | Role | Responsibility |
@@ -38,3 +43,11 @@ For a one-person team, one person holds every role; the log still records which 
 - Facts only, with the time they were last confirmed; no speculation about cause or attacker.
 - SEV-1/SEV-2: first update within the response target, then on the stated cadence until closed.
 - Personal-data incidents: assess notification duties (for example GDPR's 72-hour rule) on day one.
+  Duties follow where the affected people live as well as where the business is based.
+- Every date and claim in an outgoing statement is checked against the incident log before it is sent.
+
+## Before the day (preparedness)
+- A holding statement for students and clients, and a named owner for student and regulator contact.
+- A jurisdiction table (which notification laws apply, triggers and deadlines), prepared once with counsel.
+- Contacts: host, payment provider, insurer, GitHub security.
+- "Snapshot first" checklist: export the security log, refs, releases, settings and run logs before changing anything (retention is short).
