@@ -82,13 +82,19 @@ real system.
 | # | Improvement | Owner | Due |
 |---|---|---|---|
 | 1 | Inventory and revoke unneeded tokens and keys on the real GitHub account; fine-grained tokens only, each with an expiry | P | 5 Dec 2026 |
-| 2 | Split every release workflow into a read-only build job and a publish job using first-party actions only | igor-A | 5 Dec 2026 |
-| 3 | Tag protection (rulesets) on all public repos | igor-A builds, P applies | 5 Dec 2026 |
+| 2 | Split every release workflow into a read-only build job and a publish job using first-party actions only | igor-A | **Done 29 Nov 2026** |
+| 3 | Tag protection (rulesets) on all public repos | igor-A builds, P applies | **Done 29 Nov 2026** |
 | 4 | Runner egress monitoring step in CI, plus alerts on new tokens, tags and security-log events | igor-A | 12 Dec 2026 |
-| 5 | Standing task: full-history secret scan of all 32 repos (the code-backup scan done 28 Nov is the first) | igor-A | 5 Dec 2026 |
+| 5 | Standing task: full-history secret scan of all 32 repos (the code-backup scan done 28 Nov is the first) | igor-A | **First full scan done 28 Nov 2026**; standing |
 | 6 | Preparedness pack: holding statement, named contact for student and regulator questions, jurisdiction table (by counsel), insurer and host contacts, "snapshot first" checklist | P + igor-A drafts; counsel for the table | 12 Dec 2026 |
 | 7 | IR-PLAN: credential-exposure advisories default to SEV-2; any unexplained use of our own credential goes straight to SEV-1; every date in an outgoing statement is checked against the incident log | igor-A | **Done 28 Nov 2026** |
-| 8 | Rotate and contain the real Derry Bridge secret | igor-B with P | 28 Nov 2026 (in progress) |
+| 8 | Rotate and contain the real Derry Bridge secret | igor-B with P | Contained 29 Nov 2026; rotation due 30 Nov 2026 |
+
+### Progress (updated 29 Nov 2026)
+- **2, release split:** every release workflow in the 30 public repositories now has a read-only `build` job, which is the only job that runs third-party code (the SBOM action), and a `publish` job that holds the write and signing rights and uses only GitHub's own actions and the `gh` CLI. Proven on a real release: phoenix v1.0.1 was built and attested by the new workflow (29 Nov).
+- **3, tag protection:** a `protect-release-tags` ruleset on all 30 public repositories blocks deleting, moving or force-updating any `v*` tag, with no bypass, so a stolen token can no longer re-point a release tag (the technique in the Trivy compromise). Creating new tags still works.
+- **5, secret scan:** a full-history scan of all 32 repositories (every branch and commit) found no errors and one real secret, the one already found in this exercise (two copies). The only other hit was a test canary, since renamed so that outside scanners stop flagging it. The scan records file, type and count only, never values.
+- **8, the real secret:** downloads of the file are blocked (now 403), the value is removed from both served copies, and the old copy is moved out of the web root. The secret stays live until it is rotated, so this item stays open.
 
 ## Evidence
 - Run log: [`tabletop/runs/TT-01-2026-11-28-log.md`](../tabletop/runs/TT-01-2026-11-28-log.md) (the lead's answers summarised at each inject, with facilitator observations).
